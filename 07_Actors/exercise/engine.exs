@@ -1,7 +1,7 @@
 
 defmodule Engine do
   def start do
-    Process.register(self(), :engine)
+    :global.register_name(:engine, self())
     loop([
       "Hello","How are you?","Nice!","Interesting",
       "Wow","Cool","Sure","Okay","Go on","Bye"])
@@ -10,6 +10,7 @@ defmodule Engine do
   def loop(messages) do
     receive do
       {:message, from} ->
+        IO.puts("Generating Message...")
         reply = Enum.random(messages)
         send(from, {:reply, reply})
         loop(messages)
